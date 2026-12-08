@@ -1,7 +1,7 @@
 .menu-cepat {
-    background-color: aqua;
+    background-color: transparent;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(1, 1fr);
     gap: 24px;
     justify-items: center;
 }
