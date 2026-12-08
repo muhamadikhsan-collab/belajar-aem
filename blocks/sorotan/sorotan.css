@@ -1,0 +1,24 @@
+.sorotan > div {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.sorotan .img {
+    width: 100%;
+    height: auto;
+}
+
+@media (width >= 900px) {
+    .sorotan > div {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .sorotan-gambar, .sorotan-teks {
+        flex: 1;
+    }
+}
