@@ -1,4 +1,4 @@
-.sorotan > div {
+.sorotan>div {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -7,12 +7,12 @@
     border-radius: 8px;
 }
 
-.sorotan > div:nth-child(even){
+.sorotan>div:nth-child(even) {
     flex-direction: row-reverse;
     justify-content: space-around;
 }
 
-.sorotan > div + div {
+.sorotan>div+div {
     margin-top: 16px;
 }
 
@@ -21,13 +21,42 @@
     height: auto;
 }
 
-@media (width >= 900px) {
-    .sorotan > div {
+@media (width >=900px) {
+    .sorotan>div {
         flex-direction: row;
         align-items: center;
     }
 
-    .sorotan-gambar, .sorotan-teks {
+    .sorotan-gambar,
+    .sorotan-teks {
         flex: 1;
     }
+}
+
+@media (width <=767px) {
+    .sorotan>div:nth-child(even) {
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .sorotan>div {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        align-items: center;
+    }
+}
+
+.sorotan.gelap > div {
+  background: #131313;
+  border-color: #131313;
+  color: #fff;
+}
+
+.sorotan.gelap a:any-link {
+  color: #9db4ff;
 }
