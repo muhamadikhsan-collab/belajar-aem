@@ -227,7 +227,7 @@ button.button.primary:disabled:focus-visible {
 a.button.secondary,
 button.button.secondary {
   border-color: var(--text-color);
-  background-color: transparent;
+  background-color: aqua;
   color: var(--text-color);
 }
 
