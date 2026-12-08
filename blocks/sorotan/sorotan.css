@@ -60,3 +60,15 @@
 .sorotan.gelap a:any-link {
   color: #9db4ff;
 }
+
+.sorotan .sorotan-teks {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sorotan .sorotan-teks p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
