@@ -323,3 +323,52 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+main .section.pembuka {
+  margin: 0;
+  padding: 48px 24px;
+  background: linear-gradient(135deg, #1f2a44, #0f766e);
+  color: #fff;
+}
+
+main .section.pembuka > div {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+main .section.pembuka input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 10px;
+}
+
+main .section.pembuka .default-content-wrapper a:any-link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  main .section.pembuka {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    column-gap: 64px;
+    min-height: calc(100vh - var(--nav-height));
+    padding-inline: max(32px, calc((100% - 1200px) / 2));
+  }
+
+  main .section.pembuka > .kotak-cari-wrapper {
+    grid-area: 1 / 1;
+  }
+
+  main .section.pembuka > .default-content-wrapper {
+    grid-area: 2 / 1;
+  }
+
+  main .section.pembuka > .menu-cepat-wrapper {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+}

@@ -1,0 +1,47 @@
+.menu-cepat {
+    background-color: aqua;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    justify-items: center;
+}
+
+.menu-cepat ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-cepat a:any-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  padding: 16px 8px 8px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 12%);
+  text-align: center;
+  text-decoration: none;
+}
+
+.menu-cepat img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.menu-cepat span {
+  width: 100%;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2a44;
+  font-size: 12px;
+  font-weight: 700;
+}
