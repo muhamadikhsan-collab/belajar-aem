@@ -9,7 +9,7 @@
 .menu-cepat ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 40px 10px;
   margin: 0;
   padding: 0;
   list-style: none;
