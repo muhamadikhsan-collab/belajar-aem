@@ -9,6 +9,7 @@
 
 .sorotan > div:nth-child(even){
     flex-direction: row-reverse;
+    justify-content: space-around;
 }
 
 .sorotan > div + div {
