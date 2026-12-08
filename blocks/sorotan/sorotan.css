@@ -7,6 +7,14 @@
     border-radius: 8px;
 }
 
+.sorotan > div:nth-child(even){
+    flex-direction: column-reverse;
+}
+
+.sorotan > div + div {
+    margin-top: 16px;
+}
+
 .sorotan .img {
     width: 100%;
     height: auto;
