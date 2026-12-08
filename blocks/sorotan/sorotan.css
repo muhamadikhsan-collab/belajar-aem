@@ -8,7 +8,7 @@
 }
 
 .sorotan > div:nth-child(even){
-    flex-direction: column-reverse;
+    flex-direction: row-reverse;
 }
 
 .sorotan > div + div {

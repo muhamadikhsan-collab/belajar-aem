@@ -280,7 +280,7 @@ button.button.accent:disabled:focus-visible {
 
 main img {
   max-width: 100%;
-  width: auto;
+  width: 192px;
   height: auto;
 }
 
