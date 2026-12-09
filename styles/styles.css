@@ -427,3 +427,45 @@ main .section.kotak-cari-container .default-content-wrapper img {
   width: 160px;
   height: auto;
 }
+
+/* tombol kaca: link di dalam paragraf pada section pembuka */
+main .section.kotak-cari-container .default-content-wrapper p > a:any-link {
+  --radius: 999px;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main .section.kotak-cari-container .default-content-wrapper p > a:any-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius);
+  backdrop-filter: blur(1rem);
+  background: linear-gradient(99deg, rgb(255 255 255 / 16%) 30%, rgb(255 255 255 / 4%) 70%);
+}
+
+main .section.kotak-cari-container .default-content-wrapper p > a:any-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: linear-gradient(10deg, transparent, #fff 10%, rgb(255 255 255 / 40%), transparent) border-box;
+  mask:
+    linear-gradient(#fff 0 0) padding-box exclude,
+    linear-gradient(#fff 0 0);
+  transition: 0.25s;
+}
+
+main .section.kotak-cari-container .default-content-wrapper p > a:any-link:hover::after {
+  background: linear-gradient(10deg, transparent, #fff 40%, #fff, transparent) border-box;
+}
