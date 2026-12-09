@@ -488,15 +488,17 @@ main .section.sorotan-container, main .section.slider-kartu-container {
     padding: 48px 24px;
     background: linear-gradient(135deg, #1f2a44, #0f766e);
     color: #fff;
-    padding-right: 0;
 }
 
-.section.slider-kartu-container .slider-kartu-wrapper{
-  margin-right: 0;
-  padding-right: 0;
-  margin-left: 0;
-}
+@media (width >= 900px) {
+  main .section.latar.slider-kartu-container {
+    padding-inline: max(32px, calc((100% - 1200px) / 2)) 0;
+  }
 
-.section.slider-kartu-container .slider-kartu-wrapper .slider-kartu {
-  padding-right: 0;
+  /* lepas batas lebar 1200px bawaan template pada pembungkus block */
+  main .section.slider-kartu-container > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
 }

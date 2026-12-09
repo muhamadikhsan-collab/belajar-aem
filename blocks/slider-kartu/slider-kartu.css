@@ -141,3 +141,19 @@
     right: -22px;
   }
 }
+
+@media (width >= 900px) {
+  .slider-kartu {
+    padding-right: 0;
+    border-right: 0;
+    border-radius: 32px 0 0 32px; /* sudut kanan lurus karena menyentuh tepi layar */
+  }
+
+  .slider-trek {
+    padding-right: 24px; /* ruang setelah kartu terakhir */
+  }
+
+  .slider-berikutnya {
+    right: 24px; /* panah tetap di dalam layar */
+  }
+}
