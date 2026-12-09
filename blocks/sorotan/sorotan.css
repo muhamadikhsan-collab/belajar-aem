@@ -217,3 +217,7 @@ main .section.sorotan-container .sorotan-wrapper p > a:any-link::after {
   justify-content: center;
   margin: 0;
 }
+
+#bank-contoh{
+    margin-top:0;
+}
