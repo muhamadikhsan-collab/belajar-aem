@@ -492,10 +492,11 @@ main .section.sorotan-container, main .section.slider-kartu-container {
 
 @media (width >= 900px) {
   main .section.latar.slider-kartu-container {
-    padding-inline: max(32px, calc((100% - 1200px) / 2)) 0;
+    /* kiri: sama dengan section sorotan; kanan: 0 agar slider mentok ke tepi layar */
+    padding-inline: max(24px, calc((100% - 1200px) / 2 + 24px)) 0;
+    overflow-x: clip; /* mencegah muncul scroll mendatar di halaman */
   }
 
-  /* lepas batas lebar 1200px bawaan template pada pembungkus block */
   main .section.slider-kartu-container > div {
     max-width: none;
     margin: 0;

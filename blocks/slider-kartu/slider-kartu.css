@@ -192,3 +192,29 @@
     transform: none;
   }
 }
+
+@media (width >= 900px) {
+  .slider-kartu {
+    --tepi: clamp(32px, 8vw, 128px);
+
+    margin-right: var(--tepi);
+    padding-right: 0;
+  }
+
+  .slider-kartu .slider-area {
+    margin-right: calc(-1 * var(--tepi));
+  }
+
+  .slider-trek {
+    padding-right: 0;
+  }
+
+  /* dua kartu penuh + setengah kartu ketiga */
+  .slider-trek li {
+    flex: 0 0 calc((100% - 32px) / 2.5);
+  }
+
+  .slider-berikutnya {
+    right: 24px;
+  }
+}
