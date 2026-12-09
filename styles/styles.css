@@ -353,30 +353,29 @@ main .section.kotak-cari-container .default-content-wrapper a:any-link {
   main .section.kotak-cari-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
     column-gap: 64px;
+    row-gap: 24px;
     min-height: calc(100vh - var(--nav-height));
     padding-inline: max(32px, calc((100% - 1200px) / 2));
   }
 
-  /* judul dan link: di atas kotak cari */
+  /* judul dan link: baris 1, kiri */
   main .section.kotak-cari-container > .default-content-wrapper {
     grid-area: 1 / 1;
     align-self: end;
   }
 
+  /* kotak cari: baris 2, kiri */
   main .section.kotak-cari-container > .kotak-cari-wrapper {
     grid-area: 2 / 1;
-  }
-
-  /* karakter: di bawah kotak cari */
-  main .section.kotak-cari-container > .kotak-cari-wrapper ~ .default-content-wrapper {
-    grid-area: 3 / 1;
     align-self: start;
   }
 
+  /* menu: kolom kanan, setinggi dua baris kiri */
   main .section.kotak-cari-container > .menu-cepat-wrapper {
-    grid-area: 1 / 2 / span 3;
+    grid-area: 1 / 2 / span 2;
     align-self: center;
   }
 }
