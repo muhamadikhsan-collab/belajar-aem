@@ -376,6 +376,10 @@ main .section.kotak-cari-container .default-content-wrapper a:any-link {
     grid-area: 1 / 2 / span 2;
     align-self: center;
   }
+
+  .default-content-wrapper h2{
+    margin-top: 0px;
+  }
 }
 
 main .section.kotak-cari-container .default-content-wrapper img {
