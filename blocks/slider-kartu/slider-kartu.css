@@ -69,7 +69,7 @@
 .slider-trek img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 4;
   border-radius: 16px;
   object-fit: cover;
 }
