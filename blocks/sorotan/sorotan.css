@@ -218,6 +218,6 @@ main .section.sorotan-container .sorotan-wrapper p > a:any-link::after {
   margin: 0;
 }
 
-#bank-contoh{
-    margin-top:0;
+.sorotan-teks #bank-contoh{
+    margin-top:0 !important;
 }
