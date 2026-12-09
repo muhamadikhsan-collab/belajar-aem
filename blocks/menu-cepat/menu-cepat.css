@@ -45,3 +45,48 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+/* gerakan halus */
+.menu-cepat a:any-link {
+  transition: transform 0.25s ease;
+}
+
+.menu-cepat img {
+  transition: transform 0.25s ease;
+}
+
+.menu-cepat span {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* saat disentuh mouse atau difokus keyboard */
+.menu-cepat a:any-link:hover,
+.menu-cepat a:any-link:focus-visible {
+  transform: translateY(-6px);
+}
+
+.menu-cepat a:any-link:hover img,
+.menu-cepat a:any-link:focus-visible img {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.menu-cepat a:any-link:hover span,
+.menu-cepat a:any-link:focus-visible span {
+  background: #d62828;
+  color: #fff;
+}
+
+/* hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .menu-cepat a:any-link,
+  .menu-cepat img {
+    transition: none;
+  }
+
+  .menu-cepat a:any-link:hover,
+  .menu-cepat a:any-link:focus-visible,
+  .menu-cepat a:any-link:hover img,
+  .menu-cepat a:any-link:focus-visible img {
+    transform: none;
+  }
+}
