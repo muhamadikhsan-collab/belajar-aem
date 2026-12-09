@@ -361,18 +361,16 @@ main .section.kotak-cari-container .default-content-wrapper a:any-link {
     padding-inline: max(32px, calc((100% - 1200px) / 2));
   }
 
-  /* judul dan link: baris 1, kiri */
-  main .section.kotak-cari-container > .default-content-wrapper {
+   main .section.kotak-cari-container > .kotak-cari-wrapper {
     grid-area: 1 / 1;
     align-self: end;
   }
 
-  /* kotak cari: baris 2, kiri */
-  main .section.kotak-cari-container > .kotak-cari-wrapper {
+  /* judul dan link: baris 2, kiri */
+  main .section.kotak-cari-container > .default-content-wrapper {
     grid-area: 2 / 1;
     align-self: start;
   }
-
   /* menu: kolom kanan, setinggi dua baris kiri */
   main .section.kotak-cari-container > .menu-cepat-wrapper {
     grid-area: 1 / 2 / span 2;
