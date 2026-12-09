@@ -31,8 +31,42 @@
     .sorotan-teks {
         flex: 1;
 
-        text-align: center;
+        text-align: left;
     }
+}
+
+main .section.sorotan-container .sorotan-wrapper p > a:any-link {
+    --radius: 999px;
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main .section.sorotan-container .sorotan-wrapper p > a:any-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius);
+    backdrop-filter: blur(1rem);
+    background: linear-gradient(99deg, rgb(255 255 255 / 16%) 30%, rgb(255 255 255 / 4%) 70%);
+}
+
+main .section.sorotan-container .sorotan-wrapper p > a:any-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: linear-gradient(10deg, transparent, #fff 10%, rgb(255 255 255 / 40%), transparent) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box exclude, linear-gradient(#fff 0 0);
+    transition: 0.25s;
 }
 
 @media (width <=767px) {
@@ -84,13 +118,17 @@
 }
 
 .sorotan.kaca .sorotan-gambar {
-  display: flex;
+  display: block;
   justify-content: center;
   padding: 32px;
   border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 32px;
   backdrop-filter: blur(1rem);
   background: linear-gradient(99deg, rgb(255 255 255 / 16%) 30%, rgb(255 255 255 / 4%) 70%);
+}
+
+.sorotan-gambar h4, .sorotan-gambar p{
+    text-align: left;
 }
 
 .sorotan.kaca .sorotan-gambar img {
