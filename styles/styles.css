@@ -360,13 +360,13 @@ main .section.kotak-cari-container .default-content-wrapper a:any-link {
   }
 
   main .section.kotak-cari-container > .kotak-cari-wrapper {
-    grid-area: 1 / 1;
-    align-self: end;
+    grid-area: 2 / 1;
+    align-self: start;
   }
 
   main .section.kotak-cari-container > .default-content-wrapper {
-    grid-area: 2 / 1;
-    align-self: start;
+    grid-area: 1 / 1;
+    align-self: end;
   }
 
   main .section.kotak-cari-container > .menu-cepat-wrapper {
