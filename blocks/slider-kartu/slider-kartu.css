@@ -144,16 +144,51 @@
 
 @media (width >= 900px) {
   .slider-kartu {
+    --tepi: clamp(32px, 8vw, 128px); /* jarak panel ke tepi layar */
+
+    margin-right: var(--tepi);
     padding-right: 0;
-    border-right: 0;
-    border-radius: 32px 0 0 32px; /* sudut kanan lurus karena menyentuh tepi layar */
+  }
+
+  /* slider melewati panel sampai tepi layar */
+  .slider-kartu .slider-area {
+    margin-right: calc(-1 * var(--tepi));
   }
 
   .slider-trek {
-    padding-right: 24px; /* ruang setelah kartu terakhir */
+    padding-right: 24px;
   }
 
   .slider-berikutnya {
-    right: 24px; /* panah tetap di dalam layar */
+    right: 24px;
+  }
+}
+
+.slider-trek picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.slider-trek img {
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+  .slider-trek li > a:hover img,
+  .slider-trek li > a:focus-visible img {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-trek img {
+    transition: none;
+  }
+
+  .slider-trek li > a:hover img,
+  .slider-trek li > a:focus-visible img {
+    transform: none;
   }
 }
