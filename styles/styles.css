@@ -482,3 +482,10 @@ main .section.latar {
   background: linear-gradient(160deg, #1f2a44, #0f766e);
   color: #fff;
 }
+
+main .section.sorotan-container {
+    margin: 0;
+    padding: 48px 24px;
+    background: linear-gradient(135deg, #1f2a44, #0f766e);
+    color: #fff;
+}
