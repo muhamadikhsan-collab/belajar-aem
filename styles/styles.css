@@ -469,3 +469,10 @@ main .section.kotak-cari-container .default-content-wrapper p > a:any-link::afte
 main .section.kotak-cari-container .default-content-wrapper p > a:any-link:hover::after {
   background: linear-gradient(10deg, transparent, #fff 40%, #fff, transparent) border-box;
 }
+
+main .section.kotak-cari-container input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 10px;
+}

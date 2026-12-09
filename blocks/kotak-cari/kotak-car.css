@@ -1,0 +1,58 @@
+.kotak-cari {
+  --radius: 12px;
+
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+}
+
+.kotak-cari input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: var(--radius);
+  appearance: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+}
+
+.kotak-cari input::placeholder {
+  color: rgb(255 255 255 / 70%);
+}
+
+.kotak-cari input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* lapisan kaca */
+.kotak-cari::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius);
+  backdrop-filter: blur(1rem);
+  background: linear-gradient(99deg, rgb(255 255 255 / 16%) 30%, rgb(255 255 255 / 4%) 70%);
+}
+
+/* garis tepi bergradasi */
+.kotak-cari::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: linear-gradient(10deg, transparent, #fff 10%, rgb(255 255 255 / 40%), transparent) border-box;
+  mask:
+    linear-gradient(#fff 0 0) padding-box exclude,
+    linear-gradient(#fff 0 0);
+  transition: 0.25s;
+}
+
+.kotak-cari:focus-within::after {
+  background: linear-gradient(10deg, transparent, #fff 40%, #fff, transparent) border-box;
+}
