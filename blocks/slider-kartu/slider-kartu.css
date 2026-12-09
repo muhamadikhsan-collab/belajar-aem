@@ -197,21 +197,29 @@
   .slider-kartu {
     --tepi: clamp(32px, 8vw, 128px);
 
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
     margin-right: var(--tepi);
-    padding-right: 0;
+    padding: 48px 0 48px 48px;
+  }
+
+  .slider-kartu .slider-intro {
+    flex: 0 0 30%;
   }
 
   .slider-kartu .slider-area {
+    flex: 1;
     margin-right: calc(-1 * var(--tepi));
-  }
-
-  .slider-trek {
-    padding-right: 0;
   }
 
   /* dua kartu penuh + setengah kartu ketiga */
   .slider-trek li {
     flex: 0 0 calc((100% - 32px) / 2.5);
+  }
+
+  .slider-sebelumnya {
+    left: -22px;
   }
 
   .slider-berikutnya {

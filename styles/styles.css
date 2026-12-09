@@ -491,10 +491,10 @@ main .section.sorotan-container, main .section.slider-kartu-container {
 }
 
 @media (width >= 900px) {
-  main .section.latar.slider-kartu-container {
-    /* kiri: sama dengan section sorotan; kanan: 0 agar slider mentok ke tepi layar */
-    padding-inline: max(24px, calc((100% - 1200px) / 2 + 24px)) 0;
-    overflow-x: clip; /* mencegah muncul scroll mendatar di halaman */
+  main > .section.slider-kartu-container {
+    /* kiri: sama dengan section pertama; kanan: 0 supaya slider mentok ke tepi layar */
+    padding-inline: max(32px, calc((100% - 1200px) / 2)) 0;
+    overflow-x: clip;
   }
 
   main .section.slider-kartu-container > div {
