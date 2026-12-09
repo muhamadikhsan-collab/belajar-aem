@@ -476,3 +476,10 @@ main .section.kotak-cari-container input {
   border: 1px solid rgb(255 255 255 / 40%);
   border-radius: 10px;
 }
+
+main .section.latar {
+  margin: 0;
+  padding: 64px 24px;
+  background: linear-gradient(160deg, #1f2a44, #0f766e);
+  color: #fff;
+}
