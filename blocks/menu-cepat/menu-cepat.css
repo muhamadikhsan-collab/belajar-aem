@@ -90,3 +90,16 @@
     transform: none;
   }
 }
+
+.menu-cepat li {
+  display: flex;
+}
+
+.menu-cepat a:any-link {
+  flex: 1;
+  padding-bottom: 8px;
+}
+
+.menu-cepat span {
+  margin-top: auto;
+}
