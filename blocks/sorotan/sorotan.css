@@ -124,6 +124,13 @@
   text-decoration: none;
 }
 
+main .section.sorotan-container {
+    margin: 0;
+    padding: 48px 24px;
+    background: linear-gradient(135deg, #1f2a44, #0f766e);
+    color: #fff;
+}
+
 .sorotan.kaca .sorotan-teks a:any-link::before {
   content: '';
   position: absolute;
