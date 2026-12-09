@@ -489,3 +489,12 @@ main .section.sorotan-container, main .section.slider-kartu-container {
     background: linear-gradient(135deg, #1f2a44, #0f766e);
     color: #fff;
 }
+
+.section.slider-kartu-container .slider-kartu-wrapper{
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.section.slider-kartu-container .slider-kartu-wrapper .slider-kartu {
+  padding-right: 0;
+}
