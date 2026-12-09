@@ -228,3 +228,14 @@
     right: 24px;
   }
 }
+
+/* geser dengan seret mouse */
+.slider-trek {
+  cursor: grab;
+}
+
+.slider-trek.diseret {
+  scroll-snap-type: none; /* snap dimatikan selama diseret */
+  cursor: grabbing;
+  user-select: none;
+}

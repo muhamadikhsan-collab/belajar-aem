@@ -63,6 +63,48 @@ export default function decorate(block) {
   trek.addEventListener('scroll', perbaruiTombol, { passive: true });
   window.addEventListener('resize', perbaruiTombol);
 
+  // geser dengan menyeret mouse
+  let mulaiX = 0;
+  let mulaiScroll = 0;
+  let diseret = false;
+  let bergeser = false;
+
+  trek.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    diseret = true;
+    bergeser = false;
+    mulaiX = e.clientX;
+    mulaiScroll = trek.scrollLeft;
+    trek.classList.add('diseret');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!diseret) return;
+    const selisih = e.clientX - mulaiX;
+    if (Math.abs(selisih) > 5) bergeser = true;
+    trek.scrollLeft = mulaiScroll - selisih;
+  });
+
+  const lepas = () => {
+    diseret = false;
+    trek.classList.remove('diseret');
+  };
+  window.addEventListener('pointerup', lepas);
+  window.addEventListener('pointercancel', lepas);
+
+  // setelah menyeret, jangan ikut membuka link kartu
+  trek.addEventListener('click', (e) => {
+    if (bergeser) {
+      e.preventDefault();
+      bergeser = false;
+    }
+  }, true);
+
+  // matikan seret bawaan browser untuk gambar dan link
+  trek.addEventListener('dragstart', (e) => e.preventDefault());
+
   block.replaceChildren(intro, area);
+  // hitung ulang status tombol setiap ukuran trek berubah (termasuk saat pertama tampil)
+  new ResizeObserver(perbaruiTombol).observe(trek);
   perbaruiTombol();
 }
