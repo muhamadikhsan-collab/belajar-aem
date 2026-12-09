@@ -131,6 +131,10 @@ main .section.sorotan-container .sorotan-wrapper p > a:any-link::after {
     text-align: left;
 }
 
+.sorotan-gambar p{
+    text-align: center;
+}
+
 .sorotan.kaca .sorotan-gambar img {
   width: auto;
   max-width: 100%;
