@@ -389,6 +389,9 @@ main .section.kotak-cari-container input {
   transition: 0.25s;
 }
 
+.menu-cepat a:any-link::before { background: rgb(255 0 0 / 50%); }
+.menu-cepat a:any-link::after  { border-color: yellow; background: none; mask: none; }
+
 @media (width >= 900px) {
   main .section.kotak-cari-container {
     display: grid;
