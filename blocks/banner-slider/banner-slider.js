@@ -10,27 +10,49 @@ function buatTombol(kelas, teks, label) {
 }
 
 export default function decorate(block) {
+  // varian "bingkai": teks sudah ada di dalam gambar, tombol ditaruh di pita bawah bingkai
+  const bingkai = block.classList.contains('bingkai');
   const trek = document.createElement('ul');
   trek.className = 'banner-trek';
+  const tautanSlide = [];
 
   [...block.children].forEach((baris) => {
     const gambar = baris.querySelector('picture');
     if (!gambar) return; // baris tanpa gambar dilewati
 
     const kolomTeks = [...baris.children].find((kolom) => !kolom.querySelector('picture'));
-    const isi = document.createElement('div');
-    isi.className = 'banner-isi';
-    if (kolomTeks) isi.append(...kolomTeks.children);
-    isi.querySelectorAll('a').forEach((a) => a.classList.add('banner-tombol'));
-
     const slide = document.createElement('li');
     slide.className = 'banner-slide';
-    slide.append(gambar, isi);
+    slide.append(gambar);
+
+    if (bingkai) {
+      const tautan = kolomTeks?.querySelector('a') || null;
+      if (tautan) tautan.classList.add('banner-tombol');
+      tautanSlide.push(tautan);
+    } else {
+      const isi = document.createElement('div');
+      isi.className = 'banner-isi';
+      if (kolomTeks) isi.append(...kolomTeks.children);
+      isi.querySelectorAll('a').forEach((a) => a.classList.add('banner-tombol'));
+      slide.append(isi);
+    }
     trek.append(slide);
   });
 
   const jumlah = trek.children.length;
   if (!jumlah) return;
+
+  let aksi;
+  if (bingkai) {
+    aksi = document.createElement('div');
+    aksi.className = 'banner-aksi';
+    tautanSlide.forEach((tautan) => {
+      const item = document.createElement('div');
+      item.className = 'banner-aksi-item';
+      if (tautan) item.append(tautan);
+      aksi.append(item);
+    });
+  }
 
   const aktif = () => Math.round(trek.scrollLeft / (trek.clientWidth || 1));
 
@@ -54,6 +76,7 @@ export default function decorate(block) {
       if (i === sekarang) titik.setAttribute('aria-current', 'true');
       else titik.removeAttribute('aria-current');
     });
+    if (aksi) [...aksi.children].forEach((item, i) => { item.hidden = i !== sekarang; });
   };
 
   const sebelumnya = buatTombol('banner-panah banner-sebelumnya', '‹', 'Slide sebelumnya');
@@ -85,6 +108,6 @@ export default function decorate(block) {
     aturGeserOtomatis();
   }).observe(block);
 
-  block.replaceChildren(trek, ...(jumlah > 1 ? [sebelumnya, berikutnya, penanda] : []));
+  block.replaceChildren(trek, ...(aksi ? [aksi] : []), ...(jumlah > 1 ? [sebelumnya, berikutnya, penanda] : []));
   perbaruiTitik();
 }

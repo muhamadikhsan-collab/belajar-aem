@@ -1,5 +1,6 @@
 .banner-slider {
   position: relative;
+  margin-top: 50px;
 }
 
 .banner-trek {
@@ -58,6 +59,8 @@
   max-width: 520px;
   padding: 24px 24px 56px;
   color: #fff;
+  bottom: -60px;
+  left: -40px;
 }
 
 .banner-isi h2 {
@@ -161,7 +164,8 @@
 .banner-titik button::after {
   content: '';
   position: absolute;
-  inset: -10px 0; /* memperbesar area sentuh */
+  inset: -10px 0;
+  /* memperbesar area sentuh */
 }
 
 .banner-titik button[aria-current] {
@@ -169,7 +173,7 @@
   background: #fff;
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .banner-isi {
     padding: 48px 80px 64px;
   }
@@ -180,5 +184,61 @@
 
   .banner-berikutnya {
     right: -28px;
+  }
+}
+/* ===== varian "bingkai": gambar berisi teks di dalam bingkai, tombol di pita bawah ===== */
+.banner-slider.bingkai {
+  --merah: #d32f2f;
+
+  padding: 16px 16px 76px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 32px;
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(1rem);
+}
+
+.banner-slider.bingkai .banner-trek {
+  border-radius: 20px;
+}
+
+.banner-slider.bingkai .banner-slide {
+  display: block;
+  min-height: 0;
+  aspect-ratio: 5 / 2;
+}
+
+.banner-slider.bingkai .banner-slide::after {
+  content: none; /* teks sudah di dalam gambar, tidak perlu lapisan gelap */
+}
+
+.banner-slider.bingkai .banner-aksi {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+}
+
+.banner-slider.bingkai .banner-panah {
+  color: var(--merah);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.banner-slider.bingkai .banner-titik {
+  right: 32px;
+  bottom: 32px;
+}
+
+@media (width >= 900px) {
+  .banner-slider.bingkai {
+    padding: 32px 32px 88px;
+  }
+
+  .banner-slider.bingkai .banner-aksi {
+    bottom: 24px;
+    left: 32px;
+  }
+
+  .banner-slider.bingkai .banner-titik {
+    right: 48px;
+    bottom: 40px;
   }
 }
