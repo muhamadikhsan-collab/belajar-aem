@@ -186,15 +186,31 @@
     right: -28px;
   }
 }
-/* ===== varian "bingkai": gambar berisi teks di dalam bingkai, tombol di pita bawah ===== */
+/* ===== varian "bingkai": gambar berisi teks di dalam bingkai abu-abu, tombol di "tab" pojok kiri bawah ===== */
 .banner-slider.bingkai {
+  --bingkai: #666;
+  --pad: 12px;
+  --pad-bawah: 72px;
   --merah: #d32f2f;
 
-  padding: 16px 16px 76px;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 32px;
-  background: rgb(255 255 255 / 12%);
-  backdrop-filter: blur(1rem);
+  position: relative;
+  isolation: isolate;
+  padding: var(--pad) var(--pad) var(--pad-bawah);
+}
+
+/* lapisan bingkai dipisah agar takiknya bisa dipotong tanpa ikut memotong panah di tepi */
+.banner-slider.bingkai::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 28px;
+  background: var(--bingkai);
+  mask:
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0) right 0 top 14% / 20px 19% no-repeat;
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
 }
 
 .banner-slider.bingkai .banner-trek {
@@ -213,32 +229,73 @@
 
 .banner-slider.bingkai .banner-aksi {
   position: absolute;
-  bottom: 16px;
-  left: 16px;
+  bottom: 14px;
+  left: var(--pad);
 }
 
 .banner-slider.bingkai .banner-panah {
+  width: 44px;
+  height: 44px;
   color: var(--merah);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.banner-slider.bingkai .banner-sebelumnya {
+  left: 4px;
+}
+
+.banner-slider.bingkai .banner-berikutnya {
+  right: 4px;
 }
 
 .banner-slider.bingkai .banner-titik {
-  right: 32px;
-  bottom: 32px;
+  right: calc(var(--pad) + 16px);
+  bottom: 24px;
+  gap: 6px;
+}
+
+.banner-slider.bingkai .banner-titik button {
+  width: 14px;
+  height: 3px;
+  background: rgb(255 255 255 / 40%);
+}
+
+.banner-slider.bingkai .banner-titik button[aria-current] {
+  width: 48px;
+  background: #fff;
 }
 
 @media (width >= 900px) {
   .banner-slider.bingkai {
-    padding: 32px 32px 88px;
+    --pad: 32px;
+    --pad-bawah: 44px;
   }
 
+  .banner-slider.bingkai::before {
+    border-radius: 32px;
+  }
+
+  .banner-slider.bingkai .banner-panah {
+    width: 56px;
+    height: 56px;
+  }
+
+  .banner-slider.bingkai .banner-sebelumnya {
+    left: -6px;
+  }
+
+  .banner-slider.bingkai .banner-berikutnya {
+    right: -6px;
+  }
+
+  /* tab: warna sama dengan bingkai sehingga terlihat menyatu, sisi kanannya miring */
   .banner-slider.bingkai .banner-aksi {
-    bottom: 24px;
-    left: 32px;
+    bottom: var(--pad-bawah);
+    padding: 20px 40px 0 0;
+    background: var(--bingkai);
+    clip-path: polygon(0 0, calc(100% - 35px) 0, 100% 100%, 0 100%);
   }
 
   .banner-slider.bingkai .banner-titik {
-    right: 48px;
-    bottom: 40px;
+    bottom: 20px;
   }
 }
