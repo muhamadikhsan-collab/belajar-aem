@@ -483,7 +483,7 @@ main .section.latar {
   color: #fff;
 }
 
-main .section.sorotan-container, main .section.slider-kartu-container {
+main .section.sorotan-container, main .section.slider-kartu-container, main .section.banner-slider-container {
     margin: 0;
     padding: 48px 24px;
     background: linear-gradient(135deg, #1f2a44, #0f766e);
